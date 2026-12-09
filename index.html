@@ -93,7 +93,7 @@
   .scale .tool{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--green)}
 
   /* research */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .cards{display:grid;grid-template-columns:1fr;gap:20px;margin-top:40px}
   .card{background:#fbf9f4;border:1px solid var(--line);border-radius:14px;padding:30px}
   .card .tag{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--green-soft);color:var(--green);padding:3px 9px;border-radius:4px;margin-bottom:14px}
   .card p{color:var(--muted);font-size:16px}
@@ -103,6 +103,10 @@
   .fig-cap{position:absolute;left:8px;top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:rgba(246,243,236,.92);color:var(--green);padding:3px 8px;border-radius:4px}
   .card-fig img{width:100%;height:auto;transition:transform .3s}
   .card-fig:hover img{transform:scale(1.02)}
+  .card{padding:36px 40px}
+  .card.has-media{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+  .card-media .card-fig:first-child{margin-top:0}
+  .card-media .card-fig:last-child{margin-bottom:0}
   .card.wide{grid-column:1/-1;background:var(--green);color:var(--paper);border-color:var(--green)}
   .card.wide p,.card.wide ul{color:#dbe6dc}
   .media-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
@@ -182,6 +186,8 @@
     .cards{grid-template-columns:1fr}
     .card ul.two-col{columns:1}
     .media-row{grid-template-columns:1fr}
+    .card.has-media{grid-template-columns:1fr;gap:20px}
+    .card{padding:28px 24px}
   }
   @media (max-width:760px){
     .menu-btn{display:block}
@@ -306,33 +312,41 @@
     <p class="lead" data-ko="세 가지 식품 응용 연구와, 이를 이해하고 설계하는 데 쓰이는 계산·데이터 접근으로 이루어져 있습니다.">Three food application areas, and the computational and data-driven tools that help us understand and design them.</p>
 
     <div class="cards">
-      <div class="card">
-        <span class="tag" data-ko="01 · 대체육">01 · Meat analogs</span>
-        <h3 data-ko="식물성 단백질 기반 대체육">Plant protein-based meat analogs</h3>
-        <!-- ✏️ 그림: coacervation.jpg 를 같은 이름으로 다시 올리면 바뀝니다 -->
-        <a class="card-fig" href="coacervation.jpg" target="_blank" rel="noopener">
-          <img src="coacervation.jpg" alt="Plant-based meat analog made by coacervation–shearing–gelation: fibrous appearance and electron microscopy image" width="931" height="320" loading="lazy">
-          <span class="fig-cap" data-ko="코아세르베이션–전단–젤화">Coacervation–shearing–gelation</span>
-        </a>
-        <!-- ✏️ 그림: meat-analog.jpg 를 같은 이름으로 다시 올리면 바뀝니다 -->
-        <a class="card-fig" href="meat-analog.jpg" target="_blank" rel="noopener">
-          <img src="meat-analog.jpg" alt="Plant-based meat analog made by directional freezing: fibrous appearance and confocal microscopy image" width="764" height="377" loading="lazy">
-          <span class="fig-cap" data-ko="방향성 동결">Directional freezing</span>
-        </a>
+      <div class="card has-media">
+        <div class="card-text">
+          <span class="tag" data-ko="01 · 대체육">01 · Meat analogs</span>
+          <h3 data-ko="식물성 단백질 기반 대체육">Plant protein-based meat analogs</h3>
 
-        <p data-ko="식물성 단백질과 다당류를 고기와 같은 섬유상 구조로 조립하고, 어떤 배합이 고기의 씹힘과 육즙을 재현하는지, 그 이유는 무엇인지 연구합니다.">We assemble plant proteins and polysaccharides into fibrous, meat-like structures, and study why some formulations reproduce the bite and juiciness of meat while others do not.</p>
-        <ul><li data-ko="코아세르베이션–전단–젤화 및 내부 젤화">Coacervation–shearing–gelation and internal gelation</li><li data-ko="방향성 동결과 이방성 구조">Directional freezing and anisotropic structures</li><li data-ko="식감, 육즙, 소화 특성">Texture, juiciness, and digestibility</li></ul>
+          <p data-ko="식물성 단백질과 다당류를 고기와 같은 섬유상 구조로 조립하고, 어떤 배합이 고기의 씹힘과 육즙을 재현하는지, 그 이유는 무엇인지 연구합니다.">We assemble plant proteins and polysaccharides into fibrous, meat-like structures, and study why some formulations reproduce the bite and juiciness of meat while others do not.</p>
+          <ul><li data-ko="코아세르베이션–전단–젤화 및 내부 젤화">Coacervation–shearing–gelation and internal gelation</li><li data-ko="방향성 동결과 이방성 구조">Directional freezing and anisotropic structures</li><li data-ko="식감, 육즙, 소화 특성">Texture, juiciness, and digestibility</li></ul>
+        </div>
+        <div class="card-media">
+          <!-- ✏️ 그림: coacervation.jpg 를 같은 이름으로 다시 올리면 바뀝니다 -->
+          <a class="card-fig" href="coacervation.jpg" target="_blank" rel="noopener">
+            <img src="coacervation.jpg" alt="Plant-based meat analog made by coacervation–shearing–gelation: fibrous appearance and electron microscopy image" width="931" height="320" loading="lazy">
+            <span class="fig-cap" data-ko="코아세르베이션–전단–젤화">Coacervation–shearing–gelation</span>
+          </a>
+          <!-- ✏️ 그림: meat-analog.jpg 를 같은 이름으로 다시 올리면 바뀝니다 -->
+          <a class="card-fig" href="meat-analog.jpg" target="_blank" rel="noopener">
+            <img src="meat-analog.jpg" alt="Plant-based meat analog made by directional freezing: fibrous appearance and confocal microscopy image" width="764" height="377" loading="lazy">
+            <span class="fig-cap" data-ko="방향성 동결">Directional freezing</span>
+          </a>
+        </div>
       </div>
-      <div class="card">
-        <span class="tag" data-ko="02 · 대체 지방">02 · Fat replacers</span>
-        <h3 data-ko="저칼로리 대체 지방">Low-calorie fat replacers</h3>
-        <!-- ✏️ 그림: fat-replacer.jpg 를 같은 이름으로 다시 올리면 바뀝니다 -->
-        <a class="card-fig" href="fat-replacer.jpg" target="_blank" rel="noopener">
-          <img src="fat-replacer.jpg" alt="Microgel-in-oil low fat replacer at volume fractions 0.75 and 0.9: schematic, appearance, and confocal images" width="1168" height="681" loading="lazy">
-        </a>
+      <div class="card has-media">
+        <div class="card-text">
+          <span class="tag" data-ko="02 · 대체 지방">02 · Fat replacers</span>
+          <h3 data-ko="저칼로리 대체 지방">Low-calorie fat replacers</h3>
 
-        <p data-ko="고내상 에멀전(HIPE)과 단백질 기반 구조를 설계해, 칼로리는 낮추면서 지방처럼 보이고 느껴지고 기능하는 소재를 만듭니다.">We design high internal phase emulsions and protein-based structures that look, feel, and function like fat while carrying fewer calories.</p>
-        <ul><li data-ko="고내상 에멀전(HIPE)">High internal phase emulsions (HIPEs)</li><li data-ko="단백질 마이크로젤과 microgel-in-oil 분산계">Protein microgels and microgel-in-oil dispersions</li><li data-ko="지방의 식감, 입안 촉감, 기능 구현">Mimicking fat texture, mouthfeel, and function</li></ul>
+          <p data-ko="고내상 에멀전(HIPE)과 단백질 기반 구조를 설계해, 칼로리는 낮추면서 지방처럼 보이고 느껴지고 기능하는 소재를 만듭니다.">We design high internal phase emulsions and protein-based structures that look, feel, and function like fat while carrying fewer calories.</p>
+          <ul><li data-ko="고내상 에멀전(HIPE)">High internal phase emulsions (HIPEs)</li><li data-ko="단백질 마이크로젤과 microgel-in-oil 분산계">Protein microgels and microgel-in-oil dispersions</li><li data-ko="지방의 식감, 입안 촉감, 기능 구현">Mimicking fat texture, mouthfeel, and function</li></ul>
+        </div>
+        <div class="card-media">
+          <!-- ✏️ 그림: fat-replacer.jpg 를 같은 이름으로 다시 올리면 바뀝니다 -->
+          <a class="card-fig" href="fat-replacer.jpg" target="_blank" rel="noopener">
+            <img src="fat-replacer.jpg" alt="Microgel-in-oil low fat replacer at volume fractions 0.75 and 0.9: schematic, appearance, and confocal images" width="1168" height="681" loading="lazy">
+          </a>
+        </div>
       </div>
       <div class="card">
         <span class="tag" data-ko="03 · 클린 라벨">03 · Clean label</span>
@@ -353,7 +367,7 @@
         </a>
           <!-- ✏️ 동영상: potato-aggregation.mp4 (미리보기 그림 potato-aggregation.jpg) 를 같은 이름으로 다시 올리면 바뀝니다 -->
           <figure class="card-fig md-fig">
-            <video class="auto-video" src="potato-aggregation.mp4" poster="potato-aggregation.jpg" muted loop playsinline preload="none" controls width="540" height="506" aria-label="Simulation of potato protein aggregation"></video>
+            <video src="potato-aggregation.mp4" poster="potato-aggregation.jpg" muted loop playsinline preload="none" controls width="540" height="506" aria-label="Simulation of potato protein aggregation"></video>
             <span class="fig-cap" data-ko="시뮬레이션 · 감자 단백질 응집">Simulation · Potato protein aggregation</span>
           </figure>
         </div>
@@ -541,14 +555,6 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
     history.replaceState(null, '', location.pathname + location.search);
   }));
-  // 동영상: 화면에 보일 때만 재생
-  const vids = document.querySelectorAll('.auto-video');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.play().catch(() => {}); } else { e.target.pause(); }
-    }), { threshold: 0.3 });
-    vids.forEach(v => io.observe(v));
-  }
 </script>
 </body>
 </html>
