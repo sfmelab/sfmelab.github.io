@@ -68,6 +68,12 @@
   .btn.primary:hover{background:var(--clay);border-color:var(--clay);color:var(--paper)}
   .btn.ghost{color:var(--green)}
   .btn.ghost:hover{border-color:var(--clay);color:var(--clay)}
+  .hero-photos{position:relative;padding-bottom:22%}
+  .hero-photos .ph{margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#111}
+  .hero-photos .ph img{width:100%;height:auto}
+  .hero-photos .ph-1{width:86%}
+  .hero-photos .ph-2{position:absolute;right:0;bottom:0;width:52%;box-shadow:0 18px 40px rgba(28,36,32,.28);border:4px solid var(--paper)}
+  .hero-photos figcaption{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(246,243,236,.92);color:var(--green);padding:4px 9px;border-radius:4px}
   .hero-art{background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:22px}
   .hero-art svg{width:100%;height:auto}
 
@@ -98,6 +104,9 @@
   .pi .role{font-family:var(--mono);font-size:13px;color:var(--clay);margin-bottom:6px}
   .pi h3{font-size:28px}
   .pi p{color:var(--muted);margin-top:10px}
+  .cv{list-style:none;margin-top:16px;border-left:2px solid var(--green-soft);padding-left:16px}
+  .cv li{font-size:15.5px;padding:3px 0}
+  .cv .adv{color:var(--muted)}
   .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:15px;font-weight:500}
   .members{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
   .member .avatar{font-size:32px;border-radius:12px}
@@ -205,70 +214,25 @@
   <div class="wrap hero-grid">
     <div>
       <!-- ✏️ 학교 / 학과 이름 -->
-      <p class="eyebrow" data-ko="[대학교] · [학과]">[University Name] · [Department Name]</p>
+      <p class="eyebrow" data-ko="세종대학교 · 식품생명공학과">Sejong University · Department of Food Science and Biotechnology</p>
       <h1 data-ko="지속가능 식품소재&lt;em&gt;공학&lt;/em&gt; 연구실">Sustainable Food Materials <em>Engineering</em> Lab</h1>
-      <p class="lead" data-ko="지속가능한 식물성 식품의 구조와 식감을 설계합니다. 단백질과 다당류가 분자 수준에서 어떻게 상호작용하는지부터 대체육이 입안에서 어떻게 느껴지는지까지 다룹니다. 이를 위해 연성물질 물리(soft matter physics), 실험, 컴퓨터 시뮬레이션, 머신러닝을 함께 활용합니다.">We design the structure and texture of sustainable, plant-based foods, from how proteins and polysaccharides interact at the molecular level to how a meat analog feels in the mouth. We combine soft matter physics, experiments, computer simulation, and machine learning to do it.</p>
+      <p class="lead" data-ko="단백질과 다당류의 상호작용을 제어해 식품의 구조를 설계합니다. 식물성 단백질과 다당류를 기반으로 지속가능한 식품을 만드는 것을 목표로 합니다. 분자 수준에서 출발해 식품 소재의 최종 식감과 생체접근성(bioaccessibility)을 제어하고, 건강 기능이 향상된 클린 라벨 제품을 만들고자 합니다.">We design the structure of foods by controlling the interactions between proteins and polysaccharides. Working with plant-based proteins and polysaccharides, we aim to create sustainable foods. Starting from the molecular level, we seek to control the final texture and bioaccessibility of food materials, and to create clean label products with improved health benefits.</p>
       <div class="btns">
         <a href="#research" class="btn primary" data-ko="연구 소개">Our research</a>
         <a href="#join" class="btn ghost" data-ko="함께하기">Join the lab</a>
       </div>
     </div>
 
-    <!-- 멀티스케일 일러스트: 분자 → 네트워크 → 섬유 → 식감 -->
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 480 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- panel 1: molecules -->
-        <g>
-          <path d="M28 70c10-18 24 14 34-4s22 12 32-6" stroke="#1f4a33" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M30 100c12-14 20 16 32 2s20 14 34 0" stroke="#b85f36" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M26 130c10-16 26 10 36-4s22 14 32-2" stroke="#1f4a33" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="62" cy="66" r="3.5" fill="#b85f36"/><circle cx="46" cy="104" r="3.5" fill="#1f4a33"/><circle cx="80" cy="128" r="3.5" fill="#b85f36"/>
-        </g>
-        <!-- panel 2: network -->
-        <g stroke="#1f4a33" stroke-width="1.6">
-          <path d="M150 52l34 22 30-16 22 30-26 26-34-8-20 28 34 18 30-20"/>
-          <path d="M184 74l-4 46 36 8"/><path d="M214 58l2 52"/><path d="M236 88l14 38-34 2"/>
-          <path d="M150 52l-4 46 34 22"/>
-        </g>
-        <g fill="#b85f36">
-          <circle cx="150" cy="52" r="4"/><circle cx="184" cy="74" r="4"/><circle cx="214" cy="58" r="4"/><circle cx="236" cy="88" r="4"/>
-          <circle cx="210" cy="114" r="4"/><circle cx="176" cy="106" r="4"/><circle cx="156" cy="134" r="4"/><circle cx="190" cy="152" r="4"/>
-          <circle cx="220" cy="132" r="4"/><circle cx="250" cy="126" r="4"/><circle cx="146" cy="98" r="4"/><circle cx="180" cy="120" r="4"/>
-        </g>
-        <!-- panel 3: aligned fibers -->
-        <g stroke-linecap="round" stroke-width="5">
-          <path d="M300 54c40 4 80-4 150 2" stroke="#1f4a33"/>
-          <path d="M296 72c50 6 90-6 156 0" stroke="#3b6b4f"/>
-          <path d="M300 90c46 2 88-4 150 4" stroke="#1f4a33"/>
-          <path d="M298 108c50 4 92-6 154 0" stroke="#b85f36"/>
-          <path d="M300 126c44 6 86-4 150 2" stroke="#3b6b4f"/>
-          <path d="M296 144c52 2 90-4 156 2" stroke="#1f4a33"/>
-        </g>
-        <!-- arrows -->
-        <g stroke="#5b645e" stroke-width="1.4" stroke-linecap="round">
-          <path d="M108 100h26m-6-5 6 5-6 5"/>
-          <path d="M262 100h26m-6-5 6 5-6 5"/>
-        </g>
-        <!-- bottom: data / model -->
-        <rect x="24" y="196" width="432" height="100" rx="12" fill="#fbf9f4" stroke="#d6cfc1"/>
-        <g stroke="#d6cfc1" stroke-width="1"><path d="M60 276h170M60 276V214"/></g>
-        <g fill="#1f4a33">
-          <circle cx="78" cy="262" r="3"/><circle cx="96" cy="254" r="3"/><circle cx="112" cy="250" r="3"/><circle cx="130" cy="240" r="3"/>
-          <circle cx="150" cy="238" r="3"/><circle cx="168" cy="228" r="3"/><circle cx="188" cy="226" r="3"/><circle cx="208" cy="220" r="3"/>
-        </g>
-        <path d="M70 266c40-22 90-38 150-48" stroke="#b85f36" stroke-width="2" stroke-dasharray="4 4"/>
-        <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b645e">
-          <text x="260" y="226">predict(texture | formulation)</text>
-          <text x="260" y="248">→ hardness, chewiness</text>
-          <text x="260" y="270">→ fibrousness, juiciness</text>
-        </g>
-        <!-- labels -->
-        <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#b85f36" letter-spacing=".08em">
-          <text x="34" y="176">MOLECULE</text>
-          <text x="166" y="176">NETWORK</text>
-          <text x="350" y="176">FIBER</text>
-        </g>
-      </svg>
+    <!-- ✏️ 첫 화면 사진: hydrogel.jpg, emulsion.jpg 를 같은 이름으로 다시 올리면 사진이 바뀝니다 -->
+    <div class="hero-photos">
+      <figure class="ph ph-1">
+        <img src="hydrogel.jpg" alt="Hydrogel in an inverted tube and its confocal microscopy image" width="642" height="488">
+        <figcaption data-ko="하이드로겔">Hydrogel</figcaption>
+      </figure>
+      <figure class="ph ph-2">
+        <img src="emulsion.jpg" alt="3D confocal microscopy image of an emulsion" width="456" height="414">
+        <figcaption data-ko="에멀전">Emulsion</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -355,15 +319,19 @@
       <div class="avatar">JR</div>
       <div>
         <p class="role" data-ko="책임연구자 (PI)">Principal Investigator</p>
-        <h3>Jaekun Ryu, Ph.D.</h3>
-        <p data-ko="[직위, 예: 조교수], [학과], [대학교]">[Title, e.g. Assistant Professor], [Department], [University]</p>
+        <h3 data-ko="유재근, Ph.D.">Jaekun Ryu, Ph.D.</h3>
+        <p data-ko="[직위, 예: 조교수], 세종대학교 식품생명공학과">[Title, e.g. Assistant Professor], Department of Food Science and Biotechnology, Sejong University</p>
         <p data-ko="식물성 단백질과 다당류를 조립해 구조와 식감을 설계한 식품을 만드는 방법을 연구합니다. 연성물질 물리를 바탕으로 식물성 대체육, 고강도 복합·이중 네트워크 하이드로겔, 대체 지방, 대체 난황 등을 개발해 왔으며, &lt;em&gt;Food Hydrocolloids&lt;/em&gt;, &lt;em&gt;Biomacromolecules&lt;/em&gt;, &lt;em&gt;Trends in Food Science &amp;amp; Technology&lt;/em&gt; 등에 연구 결과를 발표했습니다.">Jaekun Ryu studies how plant proteins and polysaccharides can be assembled into foods with designed structure and texture. His work uses soft matter physics to build plant-based meat analogs, tough composite and double-network hydrogels, fat replacers, and egg alternatives, and has been published in journals including <em>Food Hydrocolloids</em>, <em>Biomacromolecules</em>, and <em>Trends in Food Science &amp; Technology</em>.</p>
-        <p data-ko="[학력 및 경력, 예: [대학교] 식품과학 박사 ([연도]); [기관] David Julian McClements 교수 연구실 박사후연구원]">[Education and previous positions, e.g. Ph.D. in Food Science, [University], [Year]; Postdoctoral research with Prof. David Julian McClements, [Institution].]</p>
+        <ul class="cv">
+          <li><span data-ko="박사후연구원">Postdoctoral Research Associate</span>, University of Massachusetts Amherst <span class="adv" data-ko="(David Julian McClements 교수 연구실)">(Prof. David Julian McClements)</span></li>
+          <li><span data-ko="식품과학 박사">Ph.D. in Food Science</span>, University of Massachusetts Amherst <span class="adv" data-ko="(지도교수: David Julian McClements)">(Advisor: Prof. David Julian McClements)</span></li>
+          <li data-ko="고려대학교 식품공학과 학사">B.S. in Food Bioscience and Technology, Korea University</li>
+        </ul>
         <div class="links">
           <a href="mailto:[email]" data-ko="이메일">Email</a>
           <a href="https://scholar.google.com/citations?user=zEvOvwgAAAAJ">Google Scholar</a>
-          <a href="[ORCID URL]">ORCID</a>
-          <a href="[CV PDF URL]" data-ko="이력서">CV</a>
+          <a href="https://orcid.org/0000-0001-9073-7089">ORCID</a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=58199771200">Scopus</a>
         </div>
       </div>
     </div>
@@ -374,7 +342,7 @@
       <div class="member"><div class="avatar">?</div><h4>[Name]</h4><span data-ko="박사과정">Ph.D. student</span><span data-ko="[연구 주제]">[Topic]</span></div>
       <div class="member"><div class="avatar">?</div><h4>[Name]</h4><span data-ko="석사과정">M.S. student</span><span data-ko="[연구 주제]">[Topic]</span></div>
       <div class="member"><div class="avatar">?</div><h4>[Name]</h4><span data-ko="학부연구생">Undergraduate researcher</span><span data-ko="[연구 주제]">[Topic]</span></div>
-      <div class="member"><div class="avatar">+</div><h4 data-ko="함께할 분">You?</h4><span><a href="#join" data-ko="모집 중">We are recruiting</a></span></div>
+      <div class="member"><div class="avatar">+</div><h4 data-ko="함께할 학생">You?</h4><span><a href="#join" data-ko="모집 중">We are recruiting</a></span></div>
     </div>
   </div>
 </section>
@@ -393,7 +361,7 @@
           <li><div><p class="t">Development and characterization of high internal phase microgel-in-oil dispersions (HIP-MODs) as fat replacers</p><p class="a"><strong>J. Ryu</strong>, D.J. McClements</p><p class="j">Food Hydrocolloids, 113649.</p></div></li>
           <li><div><p class="t">Modification of thermal gelation and mechanical properties of composite hydrogels by combining soy protein isolate with native corn starches with different amylose contents</p><p class="a"><strong>J. Ryu</strong>, G. Huang, D.J. McClements</p><p class="j">Food Hydrocolloids, 113127.</p></div></li>
           <li><div><p class="t">Application of biomacromolecules in the creation of next-generation plant-based foods designed for improved health and sustainability</p><p class="a"><strong>J. Ryu</strong>, D.J. McClements</p><p class="j">Biomacromolecules, 27(4), 2411–2429.</p></div></li>
-          <li><div><p class="t">Structuring plant protein and polysaccharide mixtures to create plant-based meat analogs: Soft matter physics approaches</p><p class="a"><strong>J. Ryu</strong></p><p class="j" data-ko="박사학위 논문.">Ph.D. Dissertation.</p></div></li>
+          <li><div><p class="t">Structuring plant protein and polysaccharide mixtures to create plant-based meat analogs: Soft matter physics approaches</p><p class="a"><strong>J. Ryu</strong></p><p class="j" data-ko="박사학위 논문, University of Massachusetts Amherst.">Ph.D. Dissertation, University of Massachusetts Amherst.</p></div></li>
           <li><div><p class="t">Modulating the gel strength of filled whey protein hydrogels by altering oil droplets characteristics: Theory and experiments</p><p class="a">X. Hu, Y. Li, <strong>J. Ryu</strong>, D.J. McClements</p><p class="j">Food Hydrocolloids, 170, 111721.</p></div></li>
         </ul>
       </div>
@@ -437,9 +405,7 @@
     <h2 data-ko="연구실 소식">Lab news</h2>
     <!-- ✏️ 새 소식은 맨 앞에 추가 -->
     <div class="news">
-      <article><time>[YYYY.MM]</time><p data-ko="[대학교]에 지속가능 식품소재공학 연구실이 문을 열었습니다.">The Sustainable Food Materials Engineering Lab opens at [University].</p></article>
-      <article><time>[YYYY.MM]</time><p data-ko="[소식, 예: 논문 게재, 수상, 새 구성원, 연구과제 선정]">[News item, e.g. paper accepted, award, new member, grant.]</p></article>
-      <article><time>[YYYY.MM]</time><p data-ko="[소식]">[News item.]</p></article>
+      <article><time>[YYYY.MM]</time><p data-ko="세종대학교에 지속가능 식품소재공학 연구실이 문을 열었습니다.">The Sustainable Food Materials Engineering Lab opens at Sejong University.</p></article>
     </div>
   </div>
 </section>
@@ -448,8 +414,8 @@
 <section id="join" class="join">
   <div class="wrap">
     <p class="eyebrow" data-ko="모집">Join us</p>
-    <h2 data-ko="함께할 분을 찾습니다">We are recruiting</h2>
-    <p class="lead" data-ko="식품공학, 화학공학, 재료공학, 물리학, 컴퓨터과학 등 다양한 전공의 학생을 환영합니다. 실험 경험, 코딩 경험, 혹은 둘 다 모두 큰 도움이 됩니다.">We welcome students from food science, chemical engineering, materials science, physics, and computer science. Wet-lab experience, coding experience, or both are all useful here.</p>
+    <h2 data-ko="함께할 학생을 찾습니다">We are recruiting</h2>
+    <p class="lead" data-ko="식품공학, 화학공학, 재료공학, 물리학, 컴퓨터과학 등 다양한 전공의 학생을 환영합니다.">We welcome students from food science, chemical engineering, materials science, physics, and computer science.</p>
     <div class="join-grid">
       <div><h3 data-ko="대학원생">Graduate students</h3><p data-ko="석사 및 박사과정 학생을 모집합니다. 이력서와 관심 연구 분야를 간단히 적어 이메일로 보내주세요.">M.S. and Ph.D. positions. Send your CV and a short note on your interests.</p></div>
       <div><h3 data-ko="학부생">Undergraduates</h3><p data-ko="학기 중과 방학 기간에 학부연구생 인턴십이 가능합니다.">Research internships are available during the semester and summer.</p></div>
@@ -480,7 +446,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> Sustainable Food Materials Engineering Lab · [University]</span>
+    <span>© <span id="yr"></span> Sustainable Food Materials Engineering Lab · Sejong University</span>
     <a href="#top" data-ko="맨 위로 ↑">Back to top ↑</a>
   </div>
 </footer>
