@@ -81,7 +81,9 @@
   .hero-art svg{width:100%;height:auto}
 
   /* scales */
-  .scales{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbf9f4}
+  .scales{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border:1px solid var(--line);border-radius:14px;background:#fbf9f4}
+  .scale{position:relative}
+  .scale:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:var(--clay);font-size:15px;display:flex;align-items:center;justify-content:center;z-index:2}
   .scale{padding:26px 22px;border-right:1px solid var(--line)}
   .scale:last-child{border-right:none}
   .scale .num{font-family:var(--mono);font-size:12px;color:var(--clay)}
@@ -95,6 +97,11 @@
   .card .tag{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--green-soft);color:var(--green);padding:3px 9px;border-radius:4px;margin-bottom:14px}
   .card p{color:var(--muted);font-size:16px}
   .card ul{margin:14px 0 0 18px;color:var(--ink);font-size:15px}
+  .card-fig{display:block;margin:14px 0 10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .card-fig{position:relative}
+  .fig-cap{position:absolute;left:8px;top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:rgba(246,243,236,.92);color:var(--green);padding:3px 8px;border-radius:4px}
+  .card-fig img{width:100%;height:auto;transition:transform .3s}
+  .card-fig:hover img{transform:scale(1.02)}
   .card.wide{grid-column:1/-1;background:var(--green);color:var(--paper);border-color:var(--green)}
   .card.wide p,.card.wide ul{color:#dbe6dc}
   .card ul.two-col{columns:2;column-gap:40px}
@@ -163,6 +170,7 @@
     .scales{grid-template-columns:1fr 1fr}
     .scale:nth-child(2){border-right:none}
     .scale:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .scale:nth-child(2)::after{display:none}
     .members{grid-template-columns:repeat(2,1fr)}
     .news,.join-grid{grid-template-columns:1fr}
     .cards{grid-template-columns:1fr}
@@ -177,6 +185,7 @@
     .scales{grid-template-columns:1fr}
     .scale{border-right:none;border-bottom:1px solid var(--line)}
     .scale:last-child{border-bottom:none}
+    .scale:not(:last-child)::after{display:flex;content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}
     .pub-year{grid-template-columns:1fr;gap:12px}
     .pub-year .yr{position:static}
   }
@@ -195,6 +204,7 @@
       SFME Lab
     </a>
     <ul id="navList">
+      <li><a href="#top" data-ko="홈">Home</a></li>
       <li><a href="#research" data-ko="연구">Research</a></li>
       <li><a href="#people" data-ko="구성원">People</a></li>
       <li><a href="#publications" data-ko="논문">Publications</a></li>
@@ -261,14 +271,14 @@
       </div>
       <div class="scale">
         <span class="num">02 · µm</span>
-        <h3 data-ko="네트워크">Networks</h3>
+        <h3 data-ko="네트워크">Network</h3>
         <p data-ko="가공 중에 형성되는 젤, 에멀전, 상분리 시스템.">Gels, emulsions, and phase-separated systems that form during processing.</p>
         <p class="tool">Microscopy · mesoscale models</p>
       </div>
       <div class="scale">
         <span class="num">03 · mm</span>
-        <h3 data-ko="섬유">Fibers</h3>
-        <p data-ko="압출, 전단 셀 등의 공정으로 만드는 이방성의 고기 같은 구조.">Anisotropic, meat-like structures from extrusion, shear cells, and other processes.</p>
+        <h3 data-ko="구조">Structure</h3>
+        <p data-ko="가공으로 만드는 섬유상 대체육, 에멀전 젤, 대체 지방 같은 거시적 구조.">Macroscopic structures formed by processing, such as fibrous meat analogs, emulsion gels, and fat replacers.</p>
         <p class="tool">Process modeling · imaging</p>
       </div>
       <div class="scale">
@@ -292,12 +302,28 @@
       <div class="card">
         <span class="tag" data-ko="01 · 대체육">01 · Meat analogs</span>
         <h3 data-ko="식물성 단백질 기반 대체육">Plant protein-based meat analogs</h3>
+        <!-- ✏️ 그림: coacervation.jpg 를 같은 이름으로 다시 올리면 바뀝니다 -->
+        <a class="card-fig" href="coacervation.jpg" target="_blank" rel="noopener">
+          <img src="coacervation.jpg" alt="Plant-based meat analog made by the coacervation method: fibrous appearance and electron microscopy image" width="977" height="341" loading="lazy">
+          <span class="fig-cap" data-ko="코아세르베이션 방법">Coacervation method</span>
+        </a>
+        <!-- ✏️ 그림: meat-analog.jpg 를 같은 이름으로 다시 올리면 바뀝니다 -->
+        <a class="card-fig" href="meat-analog.jpg" target="_blank" rel="noopener">
+          <img src="meat-analog.jpg" alt="Plant-based meat analog made by directional freezing: fibrous appearance and confocal microscopy image" width="764" height="377" loading="lazy">
+          <span class="fig-cap" data-ko="방향성 동결">Directional freezing</span>
+        </a>
+
         <p data-ko="식물성 단백질과 다당류를 고기와 같은 섬유상 구조로 조립하고, 어떤 배합이 고기의 씹힘과 육즙을 재현하는지, 그 이유는 무엇인지 연구합니다.">We assemble plant proteins and polysaccharides into fibrous, meat-like structures, and study why some formulations reproduce the bite and juiciness of meat while others do not.</p>
         <ul><li data-ko="코아세르베이션–전단–젤화 및 내부 젤화">Coacervation–shearing–gelation and internal gelation</li><li data-ko="방향성 동결과 이방성 구조">Directional freezing and anisotropic structures</li><li data-ko="식감, 육즙, 소화 특성">Texture, juiciness, and digestibility</li></ul>
       </div>
       <div class="card">
         <span class="tag" data-ko="02 · 대체 지방">02 · Fat replacers</span>
         <h3 data-ko="저칼로리 대체 지방">Low-calorie fat replacers</h3>
+        <!-- ✏️ 그림: fat-replacer.jpg 를 같은 이름으로 다시 올리면 바뀝니다 -->
+        <a class="card-fig" href="fat-replacer.jpg" target="_blank" rel="noopener">
+          <img src="fat-replacer.jpg" alt="Microgel-in-oil low fat replacer at volume fractions 0.75 and 0.9: schematic, appearance, and confocal images" width="1168" height="681" loading="lazy">
+        </a>
+
         <p data-ko="고내상 에멀전(HIPE)과 단백질 기반 구조를 설계해, 칼로리는 낮추면서 지방처럼 보이고 느껴지고 기능하는 소재를 만듭니다.">We design high internal phase emulsions and protein-based structures that look, feel, and function like fat while carrying fewer calories.</p>
         <ul><li data-ko="고내상 에멀전(HIPE)">High internal phase emulsions (HIPEs)</li><li data-ko="단백질 마이크로젤과 microgel-in-oil 분산계">Protein microgels and microgel-in-oil dispersions</li><li data-ko="지방의 식감, 입안 촉감, 기능 구현">Mimicking fat texture, mouthfeel, and function</li></ul>
       </div>
@@ -490,6 +516,12 @@
   try { saved = localStorage.getItem('lang'); } catch(e) {}
   const urlLang = new URLSearchParams(location.search).get('lang');
   setLang(urlLang || saved || ((navigator.language || '').startsWith('ko') ? 'ko' : 'en'));
+  // 맨 위로 이동 (Home, 로고, 맨 위로 링크)
+  document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    history.replaceState(null, '', location.pathname + location.search);
+  }));
 </script>
 </body>
 </html>
