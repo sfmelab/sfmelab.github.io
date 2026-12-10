@@ -48,6 +48,13 @@
   .nav ul{display:flex;gap:26px;list-style:none}
   .nav ul a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}
   .nav ul a:hover{color:var(--clay)}
+  .nav li.has-sub{position:relative}
+  .sub-toggle::after{content:"▾";font-size:11px;margin-left:5px;color:var(--muted)}
+  .nav ul.sub{display:none;position:absolute;top:calc(100% + 14px);left:-14px;min-width:190px;flex-direction:column;gap:0;background:#fbf9f4;border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 12px 30px rgba(28,36,32,.12);z-index:60}
+  .nav ul.sub::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+  .has-sub:hover > ul.sub,.has-sub.open > ul.sub{display:flex}
+  .nav ul.sub a{display:block;padding:9px 12px;border-radius:6px;white-space:nowrap}
+  .nav ul.sub a:hover{background:var(--green-soft);color:var(--green)}
   .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
 
   .nav-tools{display:flex;align-items:center;gap:10px}
@@ -83,7 +90,8 @@
 
   /* scales */
   .scales{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:1px solid var(--line);border-radius:14px;background:#fbf9f4}
-  .scale{position:relative}
+  .scale{position:relative;display:flex;flex-direction:column}
+  .scale:not(:last-child) .tool{margin-top:auto;padding-top:12px}
   .scale:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:var(--clay);font-size:15px;display:flex;align-items:center;justify-content:center;z-index:2}
   .scale{padding:26px 22px;border-right:1px solid var(--line)}
   .scale:nth-child(3){border-right:none}
@@ -125,6 +133,7 @@
   .card.wide .tag{background:rgba(255,255,255,.12);color:#f2d6c4}
 
   /* people */
+  #pi,#students{scroll-margin-top:96px}
   .pi{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-top:40px;align-items:start}
   .avatar{aspect-ratio:1/1;border-radius:14px;background:var(--paper-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:56px;color:var(--green);overflow:hidden}
   .avatar img{width:100%;height:100%;object-fit:cover}
@@ -197,6 +206,9 @@
     .nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line)}
     .nav ul.open{display:flex}
     .nav ul a{display:block;padding:14px 24px;border-top:1px solid var(--line)}
+    .nav ul.sub,.has-sub:hover > ul.sub{display:flex;position:static;box-shadow:none;border:none;border-radius:0;background:none;padding:0;min-width:0}
+    .nav ul.sub::before{display:none}
+    .nav ul.sub a{padding:12px 24px 12px 44px;border-radius:0;font-size:14.5px;color:var(--muted)}
     section{padding:72px 0}
     .scales{grid-template-columns:1fr}
     .scale{border-right:none;border-bottom:1px solid var(--line)}
@@ -222,8 +234,20 @@
     </a>
     <ul id="navList">
       <li><a href="#top" data-ko="홈">Home</a></li>
-      <li><a href="#research" data-ko="연구">Research</a></li>
-      <li><a href="#people" data-ko="구성원">People</a></li>
+      <li class="has-sub">
+        <a href="#research" class="sub-toggle" aria-haspopup="true" aria-expanded="false" data-ko="연구">Research</a>
+        <ul class="sub">
+          <li><a href="#approach" data-ko="접근 방법">Approach</a></li>
+          <li><a href="#research" data-ko="연구 분야">Research areas</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="#people" class="sub-toggle" aria-haspopup="true" aria-expanded="false" data-ko="구성원">People</a>
+        <ul class="sub">
+          <li><a href="#pi" data-ko="책임연구자 (PI)">PI</a></li>
+          <li><a href="#students" data-ko="학생">Students</a></li>
+        </ul>
+      </li>
       <li><a href="#publications" data-ko="논문">Publications</a></li>
       <li><a href="#news" data-ko="소식">News</a></li>
       <li><a href="#join" data-ko="모집">Join us</a></li>
@@ -386,7 +410,7 @@
     <p class="eyebrow" data-ko="구성원">People</p>
     <h2 data-ko="연구실 구성원">The team</h2>
 
-    <div class="pi">
+    <div class="pi" id="pi">
       <!-- ✏️ 사진: pi.jpg 를 같은 이름으로 다시 올리면 바뀝니다 -->
       <div class="avatar pi-photo"><img src="pi.jpg" alt="Jaekun Ryu" width="480" height="596"></div>
       <div>
@@ -409,7 +433,7 @@
       </div>
     </div>
 
-    <p class="subhead" data-ko="대학원생 및 연구원">Graduate students &amp; researchers</p>
+    <p class="subhead" id="students" data-ko="대학원생 및 연구원">Graduate students &amp; researchers</p>
     <!-- ✏️ 멤버 추가: <div class="member">…</div> 블록을 복사해서 붙여 넣으세요 -->
     <div class="members">
       <div class="member"><div class="avatar">?</div><h4>[Name]</h4><span data-ko="박사과정">Ph.D. student</span><span data-ko="[연구 주제]">[Topic]</span></div>
@@ -532,7 +556,26 @@
     const open = list.classList.toggle('open');
     btn.setAttribute('aria-expanded', open);
   });
+  // 하위 메뉴 (Research, People)
+  const subLis = [...document.querySelectorAll('.has-sub')];
+  const isMobile = () => window.matchMedia('(max-width:760px)').matches;
+  function closeSubs(except){
+    subLis.forEach(li => { if (li !== except) { li.classList.remove('open'); li.querySelector('.sub-toggle').setAttribute('aria-expanded', false); } });
+  }
+  subLis.forEach(li => {
+    const t = li.querySelector('.sub-toggle');
+    t.addEventListener('click', e => {
+      if (isMobile()) return;            // 휴대폰에서는 하위 메뉴가 항상 펼쳐져 있음
+      e.preventDefault();
+      closeSubs(li);
+      const open = li.classList.toggle('open');
+      t.setAttribute('aria-expanded', open);
+    });
+  });
+  document.addEventListener('click', e => { if (!subLis.some(li => li.contains(e.target))) closeSubs(); });
   list.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    if (a.classList.contains('sub-toggle') && !isMobile()) return;
+    closeSubs();
     list.classList.remove('open');
     btn.setAttribute('aria-expanded', false);
   }));
