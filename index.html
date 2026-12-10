@@ -60,8 +60,8 @@
   /* hero */
   .hero{padding:80px 0 72px;border-top:none}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-  .affil{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:3px solid var(--clay);margin-bottom:28px}
-  .affil .uni{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--green);line-height:1.2}
+  .affil{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:3px solid #c20f2f;margin-bottom:28px}
+  .affil .uni{font-family:var(--serif);font-size:26px;font-weight:600;color:#c20f2f;line-height:1.2}
   .affil .dept{font-size:17px;font-weight:500;color:var(--ink)}
   .hero h1{font-size:clamp(40px,5.6vw,66px);margin:16px 0 22px}
   .hero h1 .nw{white-space:nowrap}
@@ -82,11 +82,18 @@
   .hero-art svg{width:100%;height:auto}
 
   /* scales */
-  .scales{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border:1px solid var(--line);border-radius:14px;background:#fbf9f4}
+  .scales{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:1px solid var(--line);border-radius:14px;background:#fbf9f4}
   .scale{position:relative}
   .scale:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:var(--clay);font-size:15px;display:flex;align-items:center;justify-content:center;z-index:2}
   .scale{padding:26px 22px;border-right:1px solid var(--line)}
-  .scale:last-child{border-right:none}
+  .scale:nth-child(3){border-right:none}
+  .scale:nth-child(-n+3){border-bottom:1px solid var(--line)}
+  .scale:nth-child(3)::after{display:none}
+  .scale:last-child{grid-column:1/-1;border-right:none;background:var(--green);color:var(--paper);border-radius:0 0 13px 13px;text-align:center;padding:34px 22px 30px}
+  .scale:last-child p{color:#dbe6dc;max-width:620px;margin:0 auto}
+  .scale:last-child .num{color:#f0c3a6}
+  .scale:last-child .tool{color:#f2d6c4;margin-top:14px}
+  .scale:last-child::before{content:"↓";position:absolute;left:50%;top:-15px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:var(--clay);font-size:15px;display:flex;align-items:center;justify-content:center;z-index:2}
   .scale .num{font-family:var(--mono);font-size:12px;color:var(--clay)}
   .scale h3{margin-top:8px}
   .scale p{font-size:15px;color:var(--muted)}
@@ -177,10 +184,6 @@
   @media (max-width:900px){
     .hero-grid,.pi,.contact-grid{grid-template-columns:1fr}
     .pi .avatar{max-width:200px}
-    .scales{grid-template-columns:1fr 1fr}
-    .scale:nth-child(2){border-right:none}
-    .scale:nth-child(-n+2){border-bottom:1px solid var(--line)}
-    .scale:nth-child(2)::after{display:none}
     .members{grid-template-columns:repeat(2,1fr)}
     .news,.join-grid{grid-template-columns:1fr}
     .cards{grid-template-columns:1fr}
@@ -198,6 +201,7 @@
     .scales{grid-template-columns:1fr}
     .scale{border-right:none;border-bottom:1px solid var(--line)}
     .scale:last-child{border-bottom:none}
+    .scale:last-child::before{display:none}
     .scale:not(:last-child)::after{display:flex;content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}
     .pub-year{grid-template-columns:1fr;gap:12px}
     .pub-year .yr{position:static}
@@ -273,8 +277,8 @@
 <section id="approach">
   <div class="wrap">
     <p class="eyebrow" data-ko="접근 방법">Approach</p>
-    <h2 data-ko="분자에서 한 입까지">From molecule to bite</h2>
-    <p class="lead" data-ko="식감은 구조에서 나오고, 구조는 여러 길이 스케일에 걸쳐 만들어집니다. 저희는 각 스케일을 연구하고 모델로 연결해, 시행착오가 아닌 설계로 식품을 만들고자 합니다.">Texture comes from structure, and structure is built across many length scales. We study each scale and connect them with models, so that a food can be designed instead of found by trial and error.</p>
+    <h2 data-ko="분자 구조에서 응용까지">Molecular structure to application</h2>
+    <p class="lead" data-ko="식감, 성분 전달, 색 같은 식품의 기능은 구조에서 나오고, 구조는 여러 길이 스케일에 걸쳐 만들어집니다. 저희는 각 스케일을 연구하고 모델로 연결해, 시행착오가 아닌 설계로 식품을 만들고자 합니다.">Food functions such as texture, delivery, and color come from structure, and structure is built across many length scales. We study each scale and connect them with models, so that a food can be designed instead of found by trial and error.</p>
     <div class="scales">
       <div class="scale">
         <span class="num">01 · nm</span>
@@ -295,10 +299,10 @@
         <p class="tool">Process modeling · imaging</p>
       </div>
       <div class="scale">
-        <span class="num">04 · bite</span>
-        <h3 data-ko="식감">Texture</h3>
-        <p data-ko="사람이 실제로 느끼는 레올로지, 기계적 물성, 관능 특성.">Rheology, mechanics, and sensory properties that people actually perceive.</p>
-        <p class="tool">Rheometry · ML prediction</p>
+        <span class="num">04 · food</span>
+        <h3 data-ko="응용">Application</h3>
+        <p data-ko="설계한 구조를 다양하게 응용해 식감, 영양·기능성 성분 전달(delivery), 색 등 식품의 기능을 제어합니다.">Designed structures are applied in many ways to control food functions such as texture, delivery of nutrients and bioactives, and color.</p>
+        <p class="tool">Texture · Delivery · Color</p>
       </div>
     </div>
   </div>
@@ -339,7 +343,7 @@
           <h3 data-ko="저칼로리 대체 지방">Low-calorie fat replacers</h3>
 
           <p data-ko="고내상 에멀전(HIPE)과 단백질 기반 구조를 설계해, 칼로리는 낮추면서 지방처럼 보이고 느껴지고 기능하는 소재를 만듭니다.">We design high internal phase emulsions and protein-based structures that look, feel, and function like fat while carrying fewer calories.</p>
-          <ul><li data-ko="고내상 에멀전(HIPE)">High internal phase emulsions (HIPEs)</li><li data-ko="단백질 마이크로젤과 microgel-in-oil 분산계">Protein microgels and microgel-in-oil dispersions</li><li data-ko="지방의 식감, 입안 촉감, 기능 구현">Mimicking fat texture, mouthfeel, and function</li></ul>
+          <ul><li data-ko="고내상 에멀전(HIPE)">High internal phase emulsions (HIPEs)</li><li data-ko="단백질 마이크로젤과 microgel-in-oil 분산계">Protein microgels and microgel-in-oil dispersions</li><li data-ko="지방의 식감, 입안 촉감, 조리 특성 구현">Mimicking fat texture, mouthfeel, and cookability</li></ul>
         </div>
         <div class="card-media">
           <!-- ✏️ 그림: fat-replacer.jpg 를 같은 이름으로 다시 올리면 바뀝니다 -->
@@ -351,14 +355,14 @@
       <div class="card">
         <span class="tag" data-ko="03 · 클린 라벨">03 · Clean label</span>
         <h3 data-ko="클린 라벨 식품">Clean label products</h3>
-        <p data-ko="메틸셀룰로오스, 합성 유화제, 변성 전분 같은 첨가물을 소비자가 알아볼 수 있는 단순하고 자연적인 원료로 대체하면서도, 식감과 안정성은 그대로 유지하는 방법을 연구합니다.">We replace synthetic or chemically modified additives, such as methylcellulose, artificial emulsifiers, and modified starches, with simple natural ingredients that consumers recognize, without losing texture or stability.</p>
-        <ul><li data-ko="메틸셀룰로오스를 대체하는 천연 결착제">Natural binders as methylcellulose alternatives</li><li data-ko="천연 전분과 식물성 섬유를 이용한 구조 형성">Native starches and plant fibers for structure</li><li data-ko="짧은 원료 목록과 최소 가공">Short ingredient lists and minimal processing</li></ul>
+        <p data-ko="합성 첨가물이나 화학적으로 변성된 첨가물을 천연 원료로 대체하고, 짧은 원료 목록과 최소 가공을 지향합니다.">We replace synthetic or chemically modified additives with natural ingredients, aiming for short ingredient lists and minimal processing.</p>
+        <ul><li data-ko="천연 색소 캡슐화를 통한 안정성과 기능성 향상">Encapsulation of natural colorants for enhanced stability and functionality</li><li data-ko="단백질–다당류, 단백질–폴리페놀 상호작용 또는 마이야르 반응을 이용한 천연 유화제 개발">Natural emulsifiers through protein–polysaccharide and protein–polyphenol interactions, or the Maillard reaction</li><li data-ko="메틸셀룰로오스를 대체하는 결착제 개발">Binders as methylcellulose alternatives</li></ul>
       </div>
       <div class="card wide">
         <span class="tag" data-ko="04 · 시뮬레이션 &amp; 데이터">04 · Computation &amp; data</span>
-        <h3 data-ko="컴퓨터 시뮬레이션과 데이터 기반 식품 설계">Computational simulation &amp; data-driven food design</h3>
-        <p data-ko="분자에서 공정까지 식품 소재를 시뮬레이션해 실험만으로는 보기 어려운 메커니즘을 밝히고, 배합과 공정 조건으로 식감과 물성을 예측하는 머신러닝 모델을 만듭니다. 이 도구들은 위의 세 가지 응용 연구 모두에 쓰여, 더 적은 실험으로 더 나은 식품을 설계하게 해줍니다.">We simulate food materials from molecules up to processes to reveal mechanisms that experiments alone cannot show, and build machine learning models that predict texture and properties from formulation and processing. These tools support all three application areas above, so that better foods can be designed with fewer experiments.</p>
-        <ul class="two-col"><li data-ko="분자동역학 및 coarse-grained 모델">Molecular dynamics and coarse-grained models</li><li data-ko="젤과 에멀전에 대한 연성물질 이론">Soft matter theory for gels and emulsions</li><li data-ko="조성과 공정으로부터 물성 예측">Property prediction from composition and processing</li><li data-ko="역설계와 최적화">Inverse design and optimization</li></ul>
+        <h3 data-ko="컴퓨터 시뮬레이션과 데이터 기반 식품 설계">Computational simulation &amp; Data-driven food design</h3>
+        <p data-ko="분자에서 공정까지 식품 소재를 시뮬레이션해 실험만으로는 보기 어려운 메커니즘을 밝히고, 배합과 공정 조건으로 식감과 물성을 예측하는 머신러닝 모델을 만듭니다. 특히 물리 방정식을 머신러닝 모델에 결합해, 적은 데이터로도 물리적으로 타당한 예측을 하는 것을 목표로 합니다. 이 도구들은 위의 세 가지 응용 연구 모두에 쓰여, 더 적은 실험으로 더 나은 식품을 설계하게 해줍니다.">We simulate food materials from molecules up to processes to reveal mechanisms that experiments alone cannot show, and build machine learning models that predict texture and properties from formulation and processing. By incorporating physics equations into these models, we aim for predictions that stay physically consistent even with limited data. These tools support all three application areas above, so that better foods can be designed with fewer experiments.</p>
+        <ul class="two-col"><li data-ko="분자동역학 및 coarse-grained 모델">Molecular dynamics and coarse-grained models</li><li data-ko="젤과 에멀전에 대한 연성물질 이론">Soft matter theory for gels and emulsions</li><li data-ko="물리 방정식을 결합한 머신러닝 (physics-informed ML)">Machine learning with physics equations incorporated (physics-informed ML)</li><li data-ko="조성과 공정으로부터 물성 예측">Property prediction from composition and processing</li><li data-ko="역설계와 최적화">Inverse design and optimization</li></ul>
         <div class="media-row">
         <!-- ✏️ 그림: md-micelle.jpg 를 같은 이름으로 다시 올리면 바뀝니다 -->
         <a class="card-fig md-fig" href="md-micelle.jpg" target="_blank" rel="noopener">
